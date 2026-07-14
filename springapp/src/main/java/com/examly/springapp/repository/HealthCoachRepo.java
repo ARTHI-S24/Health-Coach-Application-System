@@ -7,5 +7,4 @@ import com.examly.springapp.model.HealthCoach;
 
 @Repository
 public interface HealthCoachRepo extends JpaRepository<HealthCoach, Integer> {
-
 }

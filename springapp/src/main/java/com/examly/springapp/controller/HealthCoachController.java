@@ -16,19 +16,24 @@ import com.examly.springapp.exception.InvalidExperienceException;
 import com.examly.springapp.model.HealthCoach;
 import com.examly.springapp.service.HealthCoachService;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 @RestController
-@CrossOrigin(origins = "http://localhost:8081")
+@Tag(name = "Health Coaches", description = "Endpoints for managing health coaches")
+@CrossOrigin(origins = "*")
 public class HealthCoachController {
 
     @Autowired
     private HealthCoachService healthCoachService;
 
+    @Operation(summary = "Add a new health coach")
     @PostMapping("/addCoach")
     public ResponseEntity<HealthCoach> addCoach(@RequestBody HealthCoach healthCoach) {
-        HealthCoach coach = healthCoachService.addCoach(healthCoach);
-        return ResponseEntity.status(HttpStatus.CREATED).body(coach);
+        return ResponseEntity.ok(healthCoachService.addCoach(healthCoach));
     }
 
+    @Operation(summary = "Get all health coaches")
     @GetMapping("/getAllCoaches")
     public ResponseEntity<List<HealthCoach>> getAllCoaches() {
         return ResponseEntity.ok(healthCoachService.getAllCoaches());
